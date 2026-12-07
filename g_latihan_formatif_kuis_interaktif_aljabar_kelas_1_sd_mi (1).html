@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G. Latihan Formatif - Kuis Interaktif Aljabar Kelas 1 SD/MI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Font ceria, bulat, dan mudah dibaca untuk siswa Kelas 1 SD/MI (6-7 tahun) */
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: #FFFDF7;
+      color: #1E293B;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Latar belakang lembut dengan pola bintang/titik edukatif */
+    .bg-quiz-soft {
+      background-color: #FFFDF7;
+      background-image: radial-gradient(#BAE6FD 1.5px, transparent 1.5px);
+      background-size: 26px 26px;
+    }
+
+    /* Tombol 3D lembut dan nyaman disentuh jari anak */
+    .btn-3d {
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 0 rgba(15, 23, 42, 0.18) !important;
+    }
+
+    @keyframes fadeSlideUp {
+      0% {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-card-in {
+      animation: fadeSlideUp 0.25s ease-out;
+    }
+  </style>
+</head>
+<body class="bg-quiz-soft min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- HEADER KHUSUS: LABEL "G. LATIHAN FORMATIF", JUDUL, PROGRES & SKOR      -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b-4 border-sky-400 shadow-sm">
+    <div class="max-w-4xl mx-auto px-3 sm:px-6 py-3.5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <!-- Label & Judul Utama -->
+        <div class="flex items-start sm:items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-500 to-teal-500 text-white flex items-center justify-center font-display text-2xl font-bold shadow-md border-2 border-sky-200 shrink-0">
+            G
+          </div>
+          <div>
+            <div class="inline-flex flex-wrap items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-extrabold bg-sky-100 text-sky-900 border border-sky-300 mb-1">
+              <span>G. Latihan Formatif</span>
+              <span>•</span>
+              <span>E-Modul Aljabar • Halaman 30</span>
+            </div>
+            <h1 class="font-display text-lg sm:text-2xl font-bold text-slate-800 leading-tight">
+              Kuis Interaktif Latihan Formatif Aljabar Kelas 1 SD/MI
+            </h1>
+          </div>
+        </div>
+
+        <!-- Indikator Progres Soal (1-5) & Skor Berjalan -->
+        <div class="flex items-center justify-between md:justify-end gap-2.5 sm:gap-3 shrink-0">
+          <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl px-3.5 py-2 text-center">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800">
+              Progres Soal
+            </div>
+            <div id="headerProgressText" class="font-display text-base sm:text-lg font-bold text-slate-800">
+              Soal 1 dari 5
+            </div>
+          </div>
+
+          <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl px-3.5 py-2 text-center">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800">
+              Skor Berjalan
+            </div>
+            <div id="headerScoreText" class="font-display text-base sm:text-lg font-bold text-emerald-700">
+              0 / 5
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Batang Progres Visual -->
+      <div class="mt-3 w-full h-2.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+        <div
+          id="progressBarFill"
+          class="h-full bg-gradient-to-r from-sky-500 via-teal-400 to-emerald-500 transition-all duration-300 rounded-full"
+          style="width: 20%;"
+        ></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- KONTEN UTAMA KUIS                                                      -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-7 space-y-5">
+
+    <!-- Bilah Navigasi Nomor Soal (1 sampai 5) -->
+    <nav aria-label="Bilah Nomor Soal" class="bg-white rounded-3xl p-3 sm:p-4 border-2 border-sky-200 shadow-xs flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mr-1">
+          Pilih Soal:
+        </span>
+        <div id="questionNumberBar" class="flex flex-wrap items-center gap-2">
+          <!-- Tombol nomor 1-5 dirender oleh JS -->
+        </div>
+      </div>
+
+      <button
+        type="button"
+        onclick="restartQuiz()"
+        class="btn-3d px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-display font-bold text-xs sm:text-sm border-2 border-amber-300 shadow-[0_3px_0_0_#FBBF24]"
+      >
+        🔄 Ulangi Latihan
+      </button>
+    </nav>
+
+    <!-- Kartu Soal Pilihan Ganda (Aktif) -->
+    <section id="questionCardSection" aria-label="Kartu Soal Kuis" class="bg-white rounded-3xl p-5 sm:p-7 border-2 border-sky-300 shadow-sm space-y-6 animate-card-in">
+      <!-- Baris Atas Soal -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span id="cardNumberBadge" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-sky-100 text-sky-900 font-display font-bold text-sm border border-sky-300">
+          <span>✏️</span>
+          <span>Soal Nomor 1</span>
+        </span>
+
+        <span id="cardAnswerStatus" class="text-xs font-extrabold px-3 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
+          Silakan pilih A, B, C, atau D
+        </span>
+      </div>
+
+      <!-- Kalimat Pertanyaan -->
+      <div class="bg-gradient-to-br from-sky-50/80 to-amber-50/60 rounded-2xl p-4 sm:p-6 border-2 border-sky-200">
+        <h2 id="questionPromptText" class="font-display text-xl sm:text-2xl md:text-[26px] font-bold text-slate-800 leading-snug">
+          1. 14 − 6 = ....
+        </h2>
+      </div>
+
+      <!-- Pilihan Jawaban A, B, C, D -->
+      <div id="optionsList" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+        <!-- Opsi jawaban dirender oleh JS -->
+      </div>
+
+      <!-- Kotak Umpan Balik & Pembahasan Sederhana -->
+      <div id="feedbackPanel" class="hidden rounded-2xl p-4 sm:p-5 border-2 space-y-2 animate-card-in">
+        <div id="feedbackTitle" class="font-display text-lg sm:text-xl font-bold flex items-center gap-2"></div>
+        <div class="bg-white/90 rounded-xl p-3.5 border border-black/10">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1">
+            Pembahasan Sederhana
+          </div>
+          <p id="explanationText" class="text-sm sm:text-base font-semibold text-slate-700 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <!-- Navigasi Bawah: Sebelumnya & Soal Berikutnya / Lihat Hasil Akhir -->
+      <div class="pt-4 border-t-2 border-slate-100 flex items-center justify-between gap-3">
+        <button
+          id="btnPrevQuestion"
+          type="button"
+          onclick="goToRelativeQuestion(-1)"
+          class="btn-3d px-4 sm:px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:cursor-not-allowed text-slate-800 font-display font-bold text-sm sm:text-base border-2 border-slate-300 shadow-[0_3px_0_0_#CBD5E1]"
+        >
+          ← Sebelumnya
+        </button>
+
+        <button
+          id="btnNextQuestion"
+          type="button"
+          onclick="goToRelativeQuestion(1)"
+          class="btn-3d px-5 sm:px-6 py-3 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-display font-bold text-sm sm:text-base border-2 border-sky-700 shadow-[0_4px_0_0_#0369A1]"
+        >
+          Soal Berikutnya →
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- LAYAR RINGKASAN HASIL AKHIR                                           -->
+    <!-- ===================================================================== -->
+    <section id="summarySection" aria-label="Ringkasan Hasil Akhir" class="hidden bg-white rounded-3xl p-5 sm:p-8 border-4 border-emerald-400 shadow-md space-y-6 animate-card-in">
+      <div class="text-center space-y-3">
+        <div id="starsBadge" class="inline-flex items-center justify-center gap-1 text-3xl sm:text-4xl bg-amber-50 px-5 py-2.5 rounded-3xl border-2 border-amber-300">
+          ⭐⭐⭐⭐⭐
+        </div>
+        <div>
+          <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold uppercase tracking-wider border border-emerald-300">
+            Ringkasan Hasil Latihan Formatif
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-800 mt-2">
+            Hebat! Kamu Sudah Menyelesaikan Kuis
+          </h2>
+          <p id="motivationMessage" class="text-sm sm:text-base font-bold text-slate-700 max-w-xl mx-auto mt-1"></p>
+        </div>
+      </div>
+
+      <!-- Kotak Skor Akhir & Persentase -->
+      <div class="max-w-lg mx-auto grid grid-cols-3 gap-3 bg-gradient-to-b from-sky-50 to-emerald-50/70 p-4 rounded-2xl border-2 border-sky-200 text-center">
+        <div>
+          <div class="text-[11px] font-extrabold uppercase text-slate-500">Skor Akhir</div>
+          <div id="finalScoreRatio" class="font-display text-2xl sm:text-3xl font-bold text-emerald-700">0 / 5</div>
+        </div>
+        <div class="border-x border-sky-200">
+          <div class="text-[11px] font-extrabold uppercase text-slate-500">Persentase</div>
+          <div id="finalPercentage" class="font-display text-2xl sm:text-3xl font-bold text-sky-700">0%</div>
+        </div>
+        <div>
+          <div class="text-[11px] font-extrabold uppercase text-slate-500">Nilai</div>
+          <div id="finalPoints" class="font-display text-2xl sm:text-3xl font-bold text-amber-600">0</div>
+        </div>
+      </div>
+
+      <!-- Rekap Ringkas Jawaban Tiap Soal (1 sampai 5) -->
+      <div class="space-y-3">
+        <h3 class="font-display text-lg sm:text-xl font-bold text-slate-800">
+          Rekap Jawaban Tiap Soal
+        </h3>
+        <div id="summaryItemsList" class="space-y-2.5">
+          <!-- Daftar rekap 1-5 dirender oleh JS -->
+        </div>
+      </div>
+
+      <!-- Tombol Ulangi Latihan -->
+      <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <button
+          type="button"
+          onclick="restartQuiz()"
+          class="btn-3d w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-base sm:text-lg border-2 border-emerald-800 shadow-[0_4px_0_0_#065F46]"
+        >
+          🔄 Ulangi Latihan
+        </button>
+        <button
+          type="button"
+          onclick="jumpToQuestion(0)"
+          class="btn-3d w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-sky-100 hover:bg-sky-200 text-sky-900 font-display font-bold text-sm sm:text-base border-2 border-sky-300 shadow-[0_4px_0_0_#7DD3FC]"
+        >
+          🔍 Lihat Kembali Soal 1–5
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full bg-white/90 border-t border-sky-200 py-4 px-4 text-center text-xs sm:text-sm text-slate-600">
+    G. Latihan Formatif • E-Modul Aljabar Kelas 1 SD/MI (Halaman 30)
+  </footer>
+
+  <script>
+    /* =========================================================================
+       DATA 5 SOAL PILIHAN GANDA (PERSIS SESUAI GAMBAR HALAMAN 30)
+       ========================================================================= */
+    const QUIZ_QUESTIONS = [
+      {
+        number: 1,
+        prompt: '14 − 6 = ....',
+        options: [
+          { key: 'A', label: '7' },
+          { key: 'B', label: '9' },
+          { key: 'C', label: '8' },
+          { key: 'D', label: '20' }
+        ],
+        correctKey: 'C',
+        explanation: '14 dikurangi 6 sama dengan 8. Kita bisa menghitung mundur 6 langkah dari 14: 13, 12, 11, 10, 9, 8.'
+      },
+      {
+        number: 2,
+        prompt: '15 − □ = 9. Bilangan yang tepat untuk mengisi □ adalah ....',
+        options: [
+          { key: 'A', label: '6' },
+          { key: 'B', label: '24' },
+          { key: 'C', label: '7' },
+          { key: 'D', label: '5' }
+        ],
+        correctKey: 'A',
+        explanation: '15 dikurangi 6 sama dengan 9 (karena 9 + 6 = 15). Jadi bilangan di dalam kotak □ adalah 6.'
+      },
+      {
+        number: 3,
+        prompt: 'Kalimat pengurangan yang dapat dibuat dari 9 + 7 = 16 adalah ....',
+        options: [
+          { key: 'A', label: '16 + 7 = 9' },
+          { key: 'B', label: '7 − 9 = 16' },
+          { key: 'C', label: '16 − 7 = 9' },
+          { key: 'D', label: '9 − 7 = 16' }
+        ],
+        correctKey: 'C',
+        explanation: 'Dari penjumlahan 9 + 7 = 16, jumlah seluruhnya adalah 16. Kalimat pengurangannya adalah 16 − 7 = 9 (atau 16 − 9 = 7).'
+      },
+      {
+        number: 4,
+        prompt: 'Kalimat yang salah adalah ....',
+        options: [
+          { key: 'A', label: '12 − 4 = 8' },
+          { key: 'B', label: '10 − 3 = 7' },
+          { key: 'C', label: '15 − 6 = 9' },
+          { key: 'D', label: '13 − 5 = 9' }
+        ],
+        correctKey: 'D',
+        explanation: '13 dikurangi 5 seharusnya sama dengan 8, bukan 9. Sedangkan A, B, dan C semuanya benar.'
+      },
+      {
+        number: 5,
+        prompt: 'Ada 17 layang-layang di langit. Beberapa terbang jauh sehingga tersisa 9. Kalimat matematika yang tepat adalah ....',
+        options: [
+          { key: 'A', label: '17 + □ = 9' },
+          { key: 'B', label: '17 − □ = 9' },
+          { key: 'C', label: '□ − 17 = 9' },
+          { key: 'D', label: '9 − 17 = □' }
+        ],
+        correctKey: 'B',
+        explanation: 'Mulanya ada 17 layang-layang, lalu berkurang karena beberapa terbang (□), dan sisanya 9. Kalimatnya adalah 17 − □ = 9.'
+      }
+    ];
+
+    /* =========================================================================
+       STATE KUIS (MENDUKUNG COBA ULANG JIKA BELUM TEPAT)
+       ========================================================================= */
+    const quizState = {
+      currentIndex: 0,
+      selectedByQuestion: Array(QUIZ_QUESTIONS.length).fill(null), // pilihan siswa per soal ('A'|'B'|'C'|'D')
+      isCorrectByQuestion: Array(QUIZ_QUESTIONS.length).fill(false), // status benar per soal
+      showingSummary: false
+    };
+
+    function calculateCorrectTotal() {
+      return quizState.isCorrectByQuestion.filter(Boolean).length;
+    }
+
+    function chooseOption(optionKey) {
+      const idx = quizState.currentIndex;
+      const question = QUIZ_QUESTIONS[idx];
+      quizState.selectedByQuestion[idx] = optionKey;
+      quizState.isCorrectByQuestion[idx] = (optionKey === question.correctKey);
+      renderQuizUI();
+    }
+
+    function jumpToQuestion(index) {
+      if (index < 0 || index >= QUIZ_QUESTIONS.length) return;
+      quizState.showingSummary = false;
+      quizState.currentIndex = index;
+      renderQuizUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goToRelativeQuestion(delta) {
+      const nextIdx = quizState.currentIndex + delta;
+      if (nextIdx >= 0 && nextIdx < QUIZ_QUESTIONS.length) {
+        quizState.showingSummary = false;
+        quizState.currentIndex = nextIdx;
+        renderQuizUI();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (nextIdx >= QUIZ_QUESTIONS.length) {
+        quizState.showingSummary = true;
+        renderQuizUI();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function restartQuiz() {
+      quizState.currentIndex = 0;
+      quizState.selectedByQuestion = Array(QUIZ_QUESTIONS.length).fill(null);
+      quizState.isCorrectByQuestion = Array(QUIZ_QUESTIONS.length).fill(false);
+      quizState.showingSummary = false;
+      renderQuizUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderNumberBar() {
+      const bar = document.getElementById('questionNumberBar');
+      bar.innerHTML = '';
+
+      QUIZ_QUESTIONS.forEach((q, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => jumpToQuestion(idx);
+
+        const isCurrent = !quizState.showingSummary && quizState.currentIndex === idx;
+        const isSolved = quizState.isCorrectByQuestion[idx];
+        const hasTriedWrong = quizState.selectedByQuestion[idx] !== null && !isSolved;
+
+        let styleClasses = 'bg-white hover:bg-sky-50 text-slate-700 border-sky-300 shadow-[0_3px_0_0_#BAE6FD]';
+        if (isSolved) {
+          styleClasses = 'bg-emerald-500 text-white border-emerald-700 shadow-[0_3px_0_0_#047857]';
+        } else if (hasTriedWrong) {
+          styleClasses = 'bg-amber-300 text-slate-900 border-amber-500 shadow-[0_3px_0_0_#D97706]';
+        }
+
+        if (isCurrent) {
+          styleClasses += ' ring-4 ring-sky-200 scale-105';
+        }
+
+        btn.className = `btn-3d w-10 h-10 sm:w-11 sm:h-11 rounded-xl font-display font-bold text-base sm:text-lg border-2 ${styleClasses}`;
+        btn.textContent = String(q.number);
+        btn.setAttribute('aria-label', `Soal nomor ${q.number}`);
+        bar.appendChild(btn);
+      });
+    }
+
+    function renderQuestionCard() {
+      const idx = quizState.currentIndex;
+      const q = QUIZ_QUESTIONS[idx];
+      const chosenKey = quizState.selectedByQuestion[idx];
+      const isRight = quizState.isCorrectByQuestion[idx];
+
+      document.getElementById('cardNumberBadge').innerHTML = `<span>✏️</span><span>Soal Nomor ${q.number}</span>`;
+      document.getElementById('questionPromptText').textContent = `${q.number}. ${q.prompt}`;
+
+      const statusBadge = document.getElementById('cardAnswerStatus');
+      if (chosenKey === null) {
+        statusBadge.className = 'text-xs font-extrabold px-3 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-200';
+        statusBadge.textContent = 'Silakan pilih A, B, C, atau D';
+      } else if (isRight) {
+        statusBadge.className = 'text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300';
+        statusBadge.textContent = '✓ Jawaban Tepat!';
+      } else {
+        statusBadge.className = 'text-xs font-extrabold px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300';
+        statusBadge.textContent = '↻ Perlu Dicoba Lagi';
+      }
+
+      // Render 4 pilihan ganda (A, B, C, D)
+      const listEl = document.getElementById('optionsList');
+      listEl.innerHTML = '';
+
+      q.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => chooseOption(opt.key);
+
+        const isChosen = chosenKey === opt.key;
+        const isCorrectOption = opt.key === q.correctKey;
+
+        let cardStyle = 'bg-white hover:bg-sky-50/80 text-slate-800 border-sky-200 shadow-[0_4px_0_0_#BAE6FD]';
+        let letterStyle = 'bg-sky-100 text-sky-900 border-sky-300';
+
+        if (chosenKey !== null) {
+          if (isChosen && isCorrectOption) {
+            cardStyle = 'bg-emerald-50 text-emerald-950 border-emerald-500 shadow-[0_4px_0_0_#10B981]';
+            letterStyle = 'bg-emerald-600 text-white border-emerald-700';
+          } else if (isChosen && !isCorrectOption) {
+            cardStyle = 'bg-rose-50 text-rose-950 border-rose-400 shadow-[0_4px_0_0_#FB7185]';
+            letterStyle = 'bg-rose-500 text-white border-rose-700';
+          }
+        }
+
+        btn.className = `btn-3d p-4 rounded-2xl border-2 text-left flex items-center gap-3.5 cursor-pointer ${cardStyle}`;
+        btn.innerHTML = `
+          <span class="w-11 h-11 rounded-xl border-2 font-display font-bold text-lg sm:text-xl flex items-center justify-center shrink-0 ${letterStyle}">
+            ${opt.key}
+          </span>
+          <span class="font-display text-lg sm:text-xl font-bold leading-snug">${opt.label}</span>
+        `;
+        listEl.appendChild(btn);
+      });
+
+      // Umpan balik & Pembahasan Sederhana
+      const feedbackPanel = document.getElementById('feedbackPanel');
+      const feedbackTitle = document.getElementById('feedbackTitle');
+      const explanationText = document.getElementById('explanationText');
+
+      if (chosenKey !== null) {
+        feedbackPanel.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-400', 'text-emerald-950', 'bg-amber-50', 'border-amber-400', 'text-amber-950');
+        explanationText.textContent = q.explanation;
+
+        if (isRight) {
+          feedbackPanel.classList.add('bg-emerald-50', 'border-emerald-400', 'text-emerald-950');
+          feedbackTitle.innerHTML = `<span>🌟</span><span>Wah, Tepat Sekali! Jawabanmu ${chosenKey} benar.</span>`;
+        } else {
+          feedbackPanel.classList.add('bg-amber-50', 'border-amber-400', 'text-amber-950');
+          feedbackTitle.innerHTML = `<span>💛</span><span>Yuk, Perlu Diingat Kembali! Kamu boleh memilih opsi lain untuk mencoba lagi.</span>`;
+        }
+      } else {
+        feedbackPanel.classList.add('hidden');
+      }
+
+      // Tombol Sebelumnya & Berikutnya / Lihat Hasil Akhir
+      const prevBtn = document.getElementById('btnPrevQuestion');
+      const nextBtn = document.getElementById('btnNextQuestion');
+      prevBtn.disabled = idx === 0;
+
+      if (idx === QUIZ_QUESTIONS.length - 1) {
+        nextBtn.textContent = 'Lihat Hasil Akhir 🏆';
+        nextBtn.className = 'btn-3d px-5 sm:px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-sm sm:text-base border-2 border-emerald-800 shadow-[0_4px_0_0_#065F46]';
+      } else {
+        nextBtn.textContent = 'Soal Berikutnya →';
+        nextBtn.className = 'btn-3d px-5 sm:px-6 py-3 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-display font-bold text-sm sm:text-base border-2 border-sky-700 shadow-[0_4px_0_0_#0369A1]';
+      }
+    }
+
+    function renderSummarySection() {
+      const total = QUIZ_QUESTIONS.length;
+      const correctCount = calculateCorrectTotal();
+      const percentage = Math.round((correctCount / total) * 100);
+      const points = correctCount * 20;
+
+      document.getElementById('finalScoreRatio').textContent = `${correctCount} / ${total}`;
+      document.getElementById('finalPercentage').textContent = `${percentage}%`;
+      document.getElementById('finalPoints').textContent = String(points);
+
+      // Bintang penghargaan & pesan motivasi hangat
+      const starsEl = document.getElementById('starsBadge');
+      const msgEl = document.getElementById('motivationMessage');
+
+      if (correctCount === 5) {
+        starsEl.textContent = '⭐⭐⭐⭐⭐';
+        msgEl.textContent = 'Luar biasa! Semua 5 soal berhasil dijawab dengan tepat. Kamu juara aljabar cilik!';
+      } else if (correctCount >= 4) {
+        starsEl.textContent = '⭐⭐⭐⭐☆';
+        msgEl.textContent = 'Bagus sekali! Kamu sudah memahami pengurangan dan kalimat matematika dengan sangat baik.';
+      } else if (correctCount >= 2) {
+        starsEl.textContent = '⭐⭐⭐☆☆';
+        msgEl.textContent = 'Sudah bagus! Yuk baca kembali pembahasan singkatnya agar makin mahir.';
+      } else {
+        starsEl.textContent = '⭐⭐☆☆☆';
+        msgEl.textContent = 'Terima kasih sudah berusaha! Yuk ulangi latihan dan perhatikan setiap pembahasan dengan santai.';
+      }
+
+      // Rekap tiap soal 1-5
+      const listEl = document.getElementById('summaryItemsList');
+      listEl.innerHTML = '';
+
+      QUIZ_QUESTIONS.forEach((q, idx) => {
+        const chosen = quizState.selectedByQuestion[idx];
+        const ok = quizState.isCorrectByQuestion[idx];
+        const chosenOpt = q.options.find(o => o.key === chosen);
+        const correctOpt = q.options.find(o => o.key === q.correctKey);
+
+        const row = document.createElement('div');
+        row.className = `p-3.5 sm:p-4 rounded-2xl border-2 ${
+          ok ? 'bg-emerald-50/70 border-emerald-300' : 'bg-amber-50/80 border-amber-300'
+        }`;
+        row.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-display font-bold text-sm sm:text-base text-slate-800">
+              ${q.number}. ${q.prompt}
+            </span>
+            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full ${
+              ok ? 'bg-emerald-200 text-emerald-900' : 'bg-amber-200 text-amber-950'
+            }">
+              ${ok ? '✓ Benar' : '↻ Perlu Diulang'}
+            </span>
+          </div>
+          <div class="mt-1.5 text-xs sm:text-sm font-bold ${ok ? 'text-emerald-800' : 'text-slate-700'}">
+            Pilihanmu: ${chosen ? `${chosen}. ${chosenOpt.label}` : 'Belum dipilih'}
+            • Kunci: ${q.correctKey}. ${correctOpt.label}
+          </div>
+          <p class="mt-1 text-xs sm:text-sm text-slate-600">${q.explanation}</p>
+        `;
+        listEl.appendChild(row);
+      });
+    }
+
+    function renderQuizUI() {
+      const idx = quizState.currentIndex;
+      const correctTotal = calculateCorrectTotal();
+
+      document.getElementById('headerProgressText').textContent = quizState.showingSummary
+        ? 'Selesai (5/5)'
+        : `Soal ${idx + 1} dari ${QUIZ_QUESTIONS.length}`;
+
+      document.getElementById('headerScoreText').textContent = `${correctTotal} / ${QUIZ_QUESTIONS.length}`;
+
+      const pct = quizState.showingSummary
+        ? 100
+        : Math.round(((idx + 1) / QUIZ_QUESTIONS.length) * 100);
+      document.getElementById('progressBarFill').style.width = `${pct}%`;
+
+      renderNumberBar();
+
+      const cardSection = document.getElementById('questionCardSection');
+      const summarySection = document.getElementById('summarySection');
+
+      if (quizState.showingSummary) {
+        cardSection.classList.add('hidden');
+        summarySection.classList.remove('hidden');
+        renderSummarySection();
+      } else {
+        cardSection.classList.remove('hidden');
+        summarySection.classList.add('hidden');
+        renderQuestionCard();
+      }
+    }
+
+    /* =========================================================================
+       INISIALISASI HALAMAN
+       ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderQuizUI();
+    });
+  </script>
+</body>
+</html>
